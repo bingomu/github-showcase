@@ -1,0 +1,20 @@
+<!-- 这是合作说明页，不是已达成合作。价格与权益只有在用户确定后填写。 -->
+# {{PROJECT_NAME}} · {{PAGE_TITLE}}
+
+{{PROJECT_AND_AUDIENCE}}
+
+## {{FORMATS_HEADING}}
+
+{{AVAILABLE_FORMATS}}
+
+## {{FIT_HEADING}}
+
+{{RELEVANCE_CRITERIA}}
+
+## {{PROCESS_HEADING}}
+
+{{PROCESS_AND_DURATION}}
+
+## {{CONTACT_HEADING}}
+
+{{VERIFIED_CONTACT}}

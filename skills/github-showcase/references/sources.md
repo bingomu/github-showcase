@@ -8,6 +8,8 @@
 - [Quickstart for writing on GitHub](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github)：`picture` 与深浅色图片。
 - [github/markup](https://github.com/github/markup)：GitHub 展示管线会清理 HTML，包括脚本、行内样式等；本地渲染器不等同于整条管线。
 - [Social media preview](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)：分享图格式、文件大小与尺寸建议。
+- [Sponsor button](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository)：`.github/FUNDING.yml`、平台账户与资助用途，和广告入口分开。
+- [Advertising on GitHub](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies#10-advertising-on-github)：与项目相关的静态推广材料及内容不能以广告为主的约束。
 
 ## 阅读参考
 

@@ -1,0 +1,68 @@
+{
+  "01-support.md": {
+    "HEADING": "支持项目",
+    "SUPPORT_PURPOSE": "演示：自愿支持项目的日常维护；没有额外付费权益。",
+    "SUPPORT_LINKS": "[查看支持入口示意](destinations.md#支持入口)"
+  },
+  "02-sponsor-wall.md": {
+    "HEADING": "项目赞助商 · 演示",
+    "SPONSOR_INTRO": "以下是虚构的赞助商排版，展示同一行中的两种 Logo 宽度。",
+    "SPONSOR_LOGOS": "<a href=\"destinations.md#示例支持者\"><img src=\"assets/demo-a.svg\" alt=\"示例支持者 A，虚构 Logo\" height=\"48\"></a> <a href=\"destinations.md#示例支持者\"><img src=\"assets/demo-b.svg\" alt=\"示例支持者 B，虚构 Logo\" height=\"48\"></a>"
+  },
+  "03-sponsor-tiers.md": {
+    "HEADING": "分级支持 · 演示",
+    "SPONSOR_INTRO": "等级用于示范分组，不表示实际资助金额或商业承诺。",
+    "PRIMARY_TIER_NAME": "主要支持者（示例）",
+    "PRIMARY_TIER_SPONSORS": "[示例支持者 A](destinations.md#示例支持者)",
+    "OTHER_TIER_NAME": "社区支持者（示例）",
+    "OTHER_TIER_SPONSORS": "[示例支持者 B](destinations.md#示例支持者)"
+  },
+  "04-featured-sponsor.md": {
+    "HEADING": "重点赞助展示 · 演示",
+    "RELATIONSHIP_LABEL": "项目赞助商（虚构演示）",
+    "SPONSOR_NAME": "示例支持者 A",
+    "SPONSOR_LOGO_ALT": "示例支持者 A，虚构 Logo",
+    "SPONSOR_LOGO_PATH": "assets/demo-a.svg",
+    "SPONSOR_URL": "destinations.md#示例支持者",
+    "RELEVANT_DESCRIPTION": "这个位置用一句话解释支持者与项目的关系。真实使用时填已确认的支持内容。"
+  },
+  "05-ad-banner.md": {
+    "HEADING": "合作展示 · 横幅示例",
+    "DISCLOSURE": "广告 · 虚构排版示例，没有实际投放",
+    "BANNER_ALT": "静态广告横幅示意，显示 Demo Placement 字样，不代表真实广告主",
+    "BANNER_PATH": "assets/demo-ad.svg",
+    "DESTINATION_URL": "destinations.md#广告入口",
+    "RELEVANT_VALUE": "真实广告应说明它怎样帮助项目的使用者；横幅不会替代本项目的下载或安装按钮。"
+  },
+  "06-ad-text.md": {
+    "DISCLOSURE": "广告（虚构示例）",
+    "ADVERTISER_NAME": "示例服务",
+    "RELEVANT_VALUE": "一句简短、可验证的介绍，适合不需要广告大图的 README。",
+    "LINK_LABEL": "查看广告入口示意",
+    "DESTINATION_URL": "destinations.md#广告入口"
+  },
+  "07-affiliate.md": {
+    "HEADING": "推广链接 · 演示",
+    "USE_CASE": "这段用于与项目实际任务相关的工具推荐；该示例没有真实产品。",
+    "PRODUCT_NAME": "示例产品（虚构）",
+    "AFFILIATE_URL": "destinations.md#推广入口",
+    "RELATIONSHIP_DISCLOSURE": "关系披露示意：如果用户通过该链接购买，维护者可能获得佣金。此处仅展示披露位置，没有返佣关系、付款或优惠。"
+  },
+  "08-in-kind.md": {
+    "HEADING": "资源支持 · 演示",
+    "SUPPORTER_ENTRIES": "- [示例资源方](destinations.md#资源支持)：此处说明实际提供的测试设备、设计或服务资源；不把它默认写成现金赞助。"
+  },
+  "09-partnership-page.md": {
+    "PROJECT_NAME": "示例开源工具",
+    "PAGE_TITLE": "合作说明（虚构演示）",
+    "PROJECT_AND_AUDIENCE": "本页是合作说明模板的演示，不代表 GitHub Showcase 已开放招商或存在实际合作。真实页面应说明项目用途、主要读者；没有统计依据就不写流量。",
+    "FORMATS_HEADING": "可讨论的展示方式",
+    "AVAILABLE_FORMATS": "- 项目后段的 Logo 或名称致谢。\n- 有明确广告标识的静态横幅或文字。\n- 资源支持的说明与鸣谢。\n\n以上仅示范写法，不承诺首屏、独家、永久展示或点击量。",
+    "FIT_HEADING": "适合的合作",
+    "RELEVANCE_CRITERIA": "真实合作方的服务应与项目及使用者的任务相关，素材与关系须能确认。",
+    "PROCESS_HEADING": "素材与展示安排",
+    "PROCESS_AND_DURATION": "实际合作应确定位置、素材、目标链接、展示期限和到期处理方式，再修改 README。本例没有报价或已生效的展示条款。",
+    "CONTACT_HEADING": "联系入口",
+    "VERIFIED_CONTACT": "[联系入口示意](destinations.md#合作联系)。这是本地说明，不发送消息或发起付款。"
+  }
+}

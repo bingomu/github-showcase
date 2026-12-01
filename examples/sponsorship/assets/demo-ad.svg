@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="180" viewBox="0 0 960 180" role="img" aria-label="Demo advertisement placement, no real advertiser">
+  <rect width="960" height="180" rx="12" fill="#202a33"/>
+  <text x="34" y="40" font-family="sans-serif" font-size="14" fill="#b5e6ce">ADVERTISEMENT EXAMPLE</text>
+  <text x="34" y="93" font-family="sans-serif" font-size="34" fill="#ffffff">Demo placement</text>
+  <text x="34" y="135" font-family="sans-serif" font-size="19" fill="#d9e2e6">A relevant service, clearly identified. No real advertiser.</text>
+  <path d="M840 69h54m-18-18 18 18-18 18" fill="none" stroke="#b5e6ce" stroke-width="4"/>
+</svg>

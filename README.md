@@ -18,6 +18,7 @@ Provide a project directory, its audience, and any existing screenshots or demos
 - **Separate structure, visual direction, and language.** Use distinct layouts for the same project and maintain separate English and Chinese READMEs.
 - **Evidence behind the presentation.** Actual screenshots, valid destinations, supported features, and clear limitations.
 - **Optional release materials.** Repository descriptions, suggested topics, social preview plans, release copy, and contribution guidance when needed.
+- **Funding and commercial modules.** Voluntary support, sponsor walls, tiers, featured sponsors, banner/text advertisements, affiliate disclosures, and in-kind credits; plus a partnership page and funding-button template. [View the labeled demo](examples/sponsorship/README.md).
 - **Respect existing work.** A small edit stays small; hand-written instructions are preserved.
 
 ## Compare the same project three ways
@@ -88,7 +89,7 @@ Existing output files are protected. The JSON demonstrates mechanical substituti
 
 ## Status and limits
 
-**v0.1.0, local first edition.** Templates, examples, and helper tools are prepared. The project has not been published to GitHub or evaluated on the user's first real tool yet.
+**v0.2.0, local edition**, with funding and commercial modules added. Templates, examples, and helper tools are prepared. The project has not been published to GitHub or evaluated on the user's first real tool yet.
 
 - The checker covers common Markdown/HTML links, image alt text, local paths, and unresolved variables. It is not a complete Markdown parser, does not fetch remote links, and cannot verify product claims.
 - PNG previews illustrate structure; they do not establish GitHub rendering compatibility.

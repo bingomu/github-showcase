@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — 2026-12-01
+
+- Added eight optional funding, sponsorship, advertising, affiliate and in-kind README modules, plus a partnership-page template and an inactive funding configuration template.
+- Added placement, disclosure, active/past sponsor and expiry guidance with current GitHub platform references.
+- Added an explicitly fictional demo with local-only destinations; no real sponsors, payment accounts or advertisements were enabled.
+- Preserved the original twelve content templates and their rendering inputs.
+
 ## 0.1.0 — 2026-12-01
 
 Local first edition; not yet published to GitHub.

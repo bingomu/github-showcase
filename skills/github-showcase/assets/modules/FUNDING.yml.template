@@ -1,0 +1,8 @@
+# Keep only verified, active project-funding destinations. Delete unused rows.
+# Merge with existing .github/FUNDING.yml; never replace unrelated entries.
+# This is a template, not an enabled Sponsor button or an advertising checkout.
+github: [{{GITHUB_SPONSORS_ACCOUNT}}]
+ko_fi: {{KOFI_ACCOUNT}}
+open_collective: {{OPEN_COLLECTIVE_SLUG}}
+buy_me_a_coffee: {{BUY_ME_A_COFFEE_ACCOUNT}}
+custom: ["{{VERIFIED_FUNDING_URL}}"]
