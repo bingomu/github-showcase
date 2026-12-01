@@ -1,0 +1,9 @@
+## {{HEADING}}
+
+{{RECOMMENDATION}}
+
+| {{DEVICE_LABEL}} | {{DOWNLOAD_LABEL}} | {{NOTE_LABEL}} |
+| --- | --- | --- |
+{{DOWNLOAD_ROWS}}
+
+{{SOURCE_DISTINCTION}}

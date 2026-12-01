@@ -1,0 +1,3 @@
+## {{HEADING}}
+
+{{STEP_IMAGES_AND_CAPTIONS}}

@@ -1,0 +1,11 @@
+## {{HEADING}}
+
+### {{BEFORE_LABEL}}
+
+{{BEFORE}}
+
+### {{AFTER_LABEL}}
+
+{{AFTER}}
+
+{{SAME_INPUT_CONDITIONS}}

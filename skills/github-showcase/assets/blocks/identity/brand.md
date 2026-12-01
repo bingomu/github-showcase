@@ -1,0 +1,5 @@
+![{{BANNER_ALT}}]({{BANNER_PATH}})
+
+# {{NAME}}
+
+{{ONE_SENTENCE}}

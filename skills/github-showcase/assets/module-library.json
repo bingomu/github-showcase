@@ -1,0 +1,476 @@
+{
+  "version": 1,
+  "conditions": {
+    "runnable": "读者可以执行任务、调用代码或操作资源",
+    "multiple_downloads": "存在需帮助选择的多个安装包、系统或版本",
+    "requires_setup": "首次使用需要必要准备、配置、账号或权限",
+    "has_costs": "存在软件、宿主或外部服务的实际使用成本",
+    "handles_data": "会读取、处理、保存或传输用户数据",
+    "known_problems": "存在已知常见使用卡点",
+    "persistent_state": "存在需要管理的安装状态、用户数据或升级迁移",
+    "developer_reference": "主要任务包含集成、扩展或二次开发",
+    "research_claims": "展示需要复现的研究、评测或性能主张",
+    "accepts_contributions": "开放社区参与或接收外部贡献",
+    "published_versions": "已有公开发行版本需要说明变更",
+    "navigation_needed": "多语言、多个读者路径或长文需要导航"
+  },
+  "modules": {
+    "identity": {
+      "label": "项目定位",
+      "requirement": "core",
+      "when": null,
+      "question": "这是什么，给谁用？",
+      "needs": "项目名称、目标读者、具体任务和结果",
+      "placement": "首屏",
+      "missing": "先查现有说明与入口；仍不清楚则标为定位待确认，不填空泛口号",
+      "acceptance": "只读首句能复述对象与用途",
+      "variants": {
+        "compact": "assets/blocks/identity/compact.md",
+        "brand": "assets/blocks/identity/brand.md"
+      }
+    },
+    "value": {
+      "label": "用途与价值",
+      "requirement": "core",
+      "when": null,
+      "question": "它能帮我完成什么？",
+      "needs": "实际功能与用户任务，不以源码目录充数",
+      "placement": "定位附近或效果后",
+      "missing": "用已支持的小任务收窄承诺；没有对比数据不写效率倍数",
+      "acceptance": "能指出一个具体可完成的任务",
+      "variants": {
+        "bullets": "assets/blocks/value/bullets.md",
+        "scenarios": "assets/blocks/value/scenarios.md",
+        "table": "assets/blocks/value/table.md"
+      }
+    },
+    "evidence": {
+      "label": "效果证据",
+      "requirement": "core",
+      "when": null,
+      "question": "实际效果是什么样？",
+      "needs": "真实截图、操作记录、输入输出或可复现例子",
+      "placement": "首屏或紧随用途",
+      "missing": "可以用真实文本例子；演示或尚未实现必须标明，不制造产品截图",
+      "acceptance": "图或例子与功能一致，读者知道展示了什么",
+      "variants": {
+        "image": "assets/blocks/evidence/image.md",
+        "steps": "assets/blocks/evidence/steps.md",
+        "before-after": "assets/blocks/evidence/before-after.md",
+        "code": "assets/blocks/evidence/code.md",
+        "gallery": "assets/blocks/evidence/gallery.md"
+      }
+    },
+    "action": {
+      "label": "主要开始入口",
+      "requirement": "core",
+      "when": null,
+      "question": "我从哪里开始？",
+      "needs": "确实可用的下载、体验、安装或浏览路径",
+      "placement": "首屏有入口，条件与具体操作相邻",
+      "missing": "没有安装包就说明只有源码；没有公开地址就交本地步骤",
+      "acceptance": "读者能选中一条合适且真实的开始路径",
+      "variants": {
+        "links": "assets/blocks/action/links.md",
+        "steps": "assets/blocks/action/steps.md",
+        "command": "assets/blocks/action/command.md"
+      }
+    },
+    "requirements": {
+      "label": "使用条件与边界",
+      "requirement": "core",
+      "when": null,
+      "question": "我能不能用，当前有什么限制？",
+      "needs": "平台、成熟度、必要依赖与重要限制的依据",
+      "placement": "开始前或入口旁",
+      "missing": "区分未知、未测和不支持；不要把目标平台当已验收",
+      "acceptance": "投入时间前能识别关键条件",
+      "variants": {
+        "compact": "assets/blocks/requirements/compact.md",
+        "table": "assets/blocks/requirements/table.md"
+      }
+    },
+    "help-license": {
+      "label": "帮助、维护与许可",
+      "requirement": "core",
+      "when": null,
+      "question": "遇到问题找谁，谁维护，可以怎样使用？",
+      "needs": "有效求助入口、维护者、当前许可证与署名",
+      "placement": "页尾或相关故障位置",
+      "missing": "没有公开渠道或许可时准确写未提供，不编邮箱或自行换许可",
+      "acceptance": "帮助和许可可达，署名不重复",
+      "variants": {
+        "compact": "assets/blocks/help-license/compact.md",
+        "sections": "assets/blocks/help-license/sections.md"
+      }
+    },
+    "first-success": {
+      "label": "第一次成功",
+      "requirement": "conditional",
+      "when": "runnable",
+      "question": "第一次做什么，怎样算成功？",
+      "needs": "最小输入、完整步骤、预期结果、下一步",
+      "placement": "推荐开始路径之后",
+      "missing": "实际走通或标为未验证，不能让用户猜省略步骤",
+      "acceptance": "可以复现一个小任务并辨认成功结果",
+      "variants": {
+        "default": "assets/blocks/first-success/default.md"
+      }
+    },
+    "downloads": {
+      "label": "下载与版本选择",
+      "requirement": "conditional",
+      "when": "multiple_downloads",
+      "question": "多个文件里哪个适合我？",
+      "needs": "系统、架构、稳定版、安装包与源码区别、真实地址",
+      "placement": "主要入口附近",
+      "missing": "无相应包就写无；不把源码压缩包当安装包",
+      "acceptance": "读者能选择正确文件，无需猜包名",
+      "variants": {
+        "default": "assets/blocks/downloads/default.md"
+      }
+    },
+    "setup": {
+      "label": "首次配置",
+      "requirement": "conditional",
+      "when": "requires_setup",
+      "question": "需要准备或填写什么？",
+      "needs": "必要账号、配置位置、非秘密示例、验证方法",
+      "placement": "首次任务前",
+      "missing": "明确不可代办的账号或权限，不把未开通功能写成可用",
+      "acceptance": "用户知道去哪获取、在哪填写、如何验证",
+      "variants": {
+        "default": "assets/blocks/setup/default.md"
+      }
+    },
+    "costs": {
+      "label": "费用说明",
+      "requirement": "conditional",
+      "when": "has_costs",
+      "question": "软件和实际运行分别要花什么？",
+      "needs": "免费与收费范围、外部服务、计费依据及日期",
+      "placement": "发生费用或准备账号之前",
+      "missing": "没有估价就说明未核实；不从开源推断无运行费用",
+      "acceptance": "读者能分辨软件费用和第三方成本",
+      "variants": {
+        "default": "assets/blocks/costs/default.md"
+      }
+    },
+    "data-permissions": {
+      "label": "数据与权限",
+      "requirement": "conditional",
+      "when": "handles_data",
+      "question": "数据去哪，为什么要这些权限？",
+      "needs": "输入存储、网络流向、第三方、必要权限与删除路径",
+      "placement": "提交数据或授权之前",
+      "missing": "没有网络行为证据不写完全离线或不上传",
+      "acceptance": "数据去向与权限目的明确，未知项可见",
+      "variants": {
+        "default": "assets/blocks/data-permissions/default.md"
+      }
+    },
+    "troubleshooting": {
+      "label": "常见问题与故障",
+      "requirement": "conditional",
+      "when": "known_problems",
+      "question": "遇到这个现象该怎么办？",
+      "needs": "真实常见症状、原因依据、最短修复和求助入口",
+      "placement": "首次任务后，相关步骤可链接",
+      "missing": "没有已知问题就省略，不编造十个泛泛 FAQ",
+      "acceptance": "按症状能找到下一步，无法解决时能求助",
+      "variants": {
+        "default": "assets/blocks/troubleshooting/default.md"
+      }
+    },
+    "lifecycle": {
+      "label": "更新、恢复与卸载",
+      "requirement": "conditional",
+      "when": "persistent_state",
+      "question": "如何升级、保留数据和退出？",
+      "needs": "真实数据位置、备份导出、版本迁移、撤销或卸载行为",
+      "placement": "使用说明后，危险操作前提示",
+      "missing": "未验证恢复就明确未验证；不提供可能删除真实数据的含糊命令",
+      "acceptance": "用户知道数据影响和可行的恢复出口",
+      "variants": {
+        "default": "assets/blocks/lifecycle/default.md"
+      }
+    },
+    "developer": {
+      "label": "接入与二次开发",
+      "requirement": "conditional",
+      "when": "developer_reference",
+      "question": "怎样把它接到我的项目里？",
+      "needs": "最小集成、接口、兼容范围、开发入口",
+      "placement": "普通使用说明之后或开发者专用入口",
+      "missing": "包没发布就提供真实本地接入，不造注册表地址",
+      "acceptance": "最小调用有必要上下文和返回值",
+      "variants": {
+        "default": "assets/blocks/developer/default.md"
+      }
+    },
+    "reproducibility": {
+      "label": "复现与性能依据",
+      "requirement": "conditional",
+      "when": "research_claims",
+      "question": "结果如何重现，比较条件公平吗？",
+      "needs": "数据来源、版本、环境、命令、测量结果和失败范围",
+      "placement": "结果证据后或独立文档",
+      "missing": "没有实验记录不宣称性能领先；图注明演示",
+      "acceptance": "读者能核对测量条件并重现或识别缺口",
+      "variants": {
+        "default": "assets/blocks/reproducibility/default.md"
+      }
+    },
+    "community": {
+      "label": "贡献、社区与安全反馈",
+      "requirement": "conditional",
+      "when": "accepts_contributions",
+      "question": "如何参与，问题和漏洞怎样反馈？",
+      "needs": "真实贡献流程、行为规则与可用反馈渠道",
+      "placement": "正文后段，详细文件链接",
+      "missing": "没有团队或私密安全入口时如实说明，不许诺 SLA",
+      "acceptance": "普通反馈和敏感漏洞有合适说明，不引导公开秘密",
+      "variants": {
+        "default": "assets/blocks/community/default.md"
+      }
+    },
+    "changelog": {
+      "label": "版本变化与维护状态",
+      "requirement": "conditional",
+      "when": "published_versions",
+      "question": "现在是哪一版，升级有什么影响？",
+      "needs": "实际版本、变更和维护声明",
+      "placement": "正文摘要，完整记录外链",
+      "missing": "本地版本与发布版本区分；未知维护状态不猜测",
+      "acceptance": "新旧功能与发布状态清楚",
+      "variants": {
+        "default": "assets/blocks/changelog/default.md"
+      }
+    },
+    "navigation": {
+      "label": "语言与阅读导航",
+      "requirement": "conditional",
+      "when": "navigation_needed",
+      "question": "哪里是我的语言和需要的内容？",
+      "needs": "已存在的语言文件、章节和受众入口",
+      "placement": "首屏短行或长文目录",
+      "missing": "不链接尚未完成的翻译，不重复 GitHub 已足够的目录",
+      "acceptance": "每个入口可达，译文事实一致",
+      "variants": {
+        "default": "assets/blocks/navigation/default.md"
+      }
+    },
+    "fit": {
+      "label": "适合与不适合",
+      "requirement": "optional",
+      "when": null,
+      "question": "这个项目适合我吗？",
+      "needs": "明确适用场景与真实不适用边界",
+      "placement": "价值后或开始前",
+      "missing": "没有额外帮助时并入定位与限制",
+      "acceptance": "读者能判断是否值得尝试",
+      "variants": {
+        "default": "assets/blocks/fit/default.md"
+      }
+    },
+    "comparison": {
+      "label": "选择理由与比较",
+      "requirement": "optional",
+      "when": null,
+      "question": "为什么选它，有什么取舍？",
+      "needs": "可核对的对比维度、替代方案与日期",
+      "placement": "核心价值后",
+      "missing": "没有证据时只讲本项目取舍，不造竞品缺点",
+      "acceptance": "比较同类条件，优势与代价都清楚",
+      "variants": {
+        "default": "assets/blocks/comparison/default.md"
+      }
+    },
+    "cases": {
+      "label": "真实案例与评价",
+      "requirement": "optional",
+      "when": null,
+      "question": "有人怎样用它？",
+      "needs": "获准公开的案例、来源、实际输入和结果",
+      "placement": "效果之后或深入阅读",
+      "missing": "没有真实案例时省略；虚构只用于标明的设计演示",
+      "acceptance": "案例可追溯，不把赞助或演示当用户评价",
+      "variants": {
+        "default": "assets/blocks/cases/default.md"
+      }
+    },
+    "ecosystem": {
+      "label": "集成与扩展生态",
+      "requirement": "optional",
+      "when": null,
+      "question": "它能和哪些工具一起用？",
+      "needs": "已实现集成、版本要求与实际配置入口",
+      "placement": "基本使用后",
+      "missing": "区分支持、第三方扩展和规划，不堆无意义 Logo",
+      "acceptance": "每个集成有用途与实际开始方式",
+      "variants": {
+        "default": "assets/blocks/ecosystem/default.md"
+      }
+    },
+    "roadmap": {
+      "label": "路线图",
+      "requirement": "optional",
+      "when": null,
+      "question": "接下来准备做什么？",
+      "needs": "用户已决定的计划与明确状态",
+      "placement": "后段或独立计划页",
+      "missing": "未决定不编日期，提议不当承诺",
+      "acceptance": "已完成、计划、探索分别标识",
+      "variants": {
+        "default": "assets/blocks/roadmap/default.md"
+      }
+    },
+    "architecture": {
+      "label": "机制与架构",
+      "requirement": "optional",
+      "when": null,
+      "question": "它如何工作，各部分怎样协作？",
+      "needs": "实际代码关系、清楚图示与文字摘要",
+      "placement": "基础使用之后；平台可提前",
+      "missing": "没有实现证据不把概念架构写成现状",
+      "acceptance": "帮助理解边界而非替代使用说明",
+      "variants": {
+        "default": "assets/blocks/architecture/default.md"
+      }
+    },
+    "origin": {
+      "label": "项目故事与设计取舍",
+      "requirement": "optional",
+      "when": null,
+      "question": "为什么做，为什么这样设计？",
+      "needs": "真实动机和取舍，不替作者编经历",
+      "placement": "短引入或后段",
+      "missing": "没明确故事就省略，不编创业叙事",
+      "acceptance": "故事解释选择，不延迟主要使用入口",
+      "variants": {
+        "default": "assets/blocks/origin/default.md"
+      }
+    },
+    "accessibility": {
+      "label": "无障碍与可用性说明",
+      "requirement": "optional",
+      "when": null,
+      "question": "我的操作方式是否可用？",
+      "needs": "实际键盘、读屏、语言或其他支持与限制",
+      "placement": "条件摘要或独立文档入口",
+      "missing": "不凭设计意图声称无障碍达标；需要时明确未验证",
+      "acceptance": "支持项有证据，存在反馈途径",
+      "variants": {
+        "default": "assets/blocks/accessibility/default.md"
+      }
+    },
+    "support": {
+      "label": "支持作者",
+      "requirement": "optional",
+      "when": null,
+      "question": "谁支持项目，或这里是什么商业关系？",
+      "needs": "真实资助账户与用途",
+      "placement": "按赞助与广告规则，避免阻挡首次使用",
+      "missing": "没有真实关系或有效入口时省略；用户要求的演示必须标明虚构",
+      "acceptance": "关系与链接真实、标识清楚、展示期限可维护",
+      "variants": {
+        "default": "assets/modules/01-support.md"
+      }
+    },
+    "sponsor-wall": {
+      "label": "赞助商 Logo 墙",
+      "requirement": "optional",
+      "when": null,
+      "question": "谁支持项目，或这里是什么商业关系？",
+      "needs": "获准使用的品牌、Logo、链接与有效状态",
+      "placement": "按赞助与广告规则，避免阻挡首次使用",
+      "missing": "没有真实关系或有效入口时省略；用户要求的演示必须标明虚构",
+      "acceptance": "关系与链接真实、标识清楚、展示期限可维护",
+      "variants": {
+        "default": "assets/modules/02-sponsor-wall.md"
+      }
+    },
+    "sponsor-tiers": {
+      "label": "分级赞助",
+      "requirement": "optional",
+      "when": null,
+      "question": "谁支持项目，或这里是什么商业关系？",
+      "needs": "已确定等级与实际成员",
+      "placement": "按赞助与广告规则，避免阻挡首次使用",
+      "missing": "没有真实关系或有效入口时省略；用户要求的演示必须标明虚构",
+      "acceptance": "关系与链接真实、标识清楚、展示期限可维护",
+      "variants": {
+        "default": "assets/modules/03-sponsor-tiers.md"
+      }
+    },
+    "featured-sponsor": {
+      "label": "重点赞助",
+      "requirement": "optional",
+      "when": null,
+      "question": "谁支持项目，或这里是什么商业关系？",
+      "needs": "真实支持关系、Logo 与说明",
+      "placement": "按赞助与广告规则，避免阻挡首次使用",
+      "missing": "没有真实关系或有效入口时省略；用户要求的演示必须标明虚构",
+      "acceptance": "关系与链接真实、标识清楚、展示期限可维护",
+      "variants": {
+        "default": "assets/modules/04-featured-sponsor.md"
+      }
+    },
+    "ad-banner": {
+      "label": "横幅广告",
+      "requirement": "optional",
+      "when": null,
+      "question": "谁支持项目，或这里是什么商业关系？",
+      "needs": "有效广告关系、静态图与目标 URL",
+      "placement": "按赞助与广告规则，避免阻挡首次使用",
+      "missing": "没有真实关系或有效入口时省略；用户要求的演示必须标明虚构",
+      "acceptance": "关系与链接真实、标识清楚、展示期限可维护",
+      "variants": {
+        "default": "assets/modules/05-ad-banner.md"
+      }
+    },
+    "ad-text": {
+      "label": "文字广告",
+      "requirement": "optional",
+      "when": null,
+      "question": "谁支持项目，或这里是什么商业关系？",
+      "needs": "真实广告标识、价值和链接",
+      "placement": "按赞助与广告规则，避免阻挡首次使用",
+      "missing": "没有真实关系或有效入口时省略；用户要求的演示必须标明虚构",
+      "acceptance": "关系与链接真实、标识清楚、展示期限可维护",
+      "variants": {
+        "default": "assets/modules/06-ad-text.md"
+      }
+    },
+    "affiliate": {
+      "label": "推广返佣",
+      "requirement": "optional",
+      "when": null,
+      "question": "谁支持项目，或这里是什么商业关系？",
+      "needs": "真实利益关系与有效链接",
+      "placement": "按赞助与广告规则，避免阻挡首次使用",
+      "missing": "没有真实关系或有效入口时省略；用户要求的演示必须标明虚构",
+      "acceptance": "关系与链接真实、标识清楚、展示期限可维护",
+      "variants": {
+        "default": "assets/modules/07-affiliate.md"
+      }
+    },
+    "in-kind": {
+      "label": "资源支持鸣谢",
+      "requirement": "optional",
+      "when": null,
+      "question": "谁支持项目，或这里是什么商业关系？",
+      "needs": "实际资源支持与公开许可",
+      "placement": "按赞助与广告规则，避免阻挡首次使用",
+      "missing": "没有真实关系或有效入口时省略；用户要求的演示必须标明虚构",
+      "acceptance": "关系与链接真实、标识清楚、展示期限可维护",
+      "variants": {
+        "default": "assets/modules/08-in-kind.md"
+      }
+    }
+  },
+  "supplements": {
+    "partnership-page": "assets/modules/09-partnership-page.md",
+    "funding-config": "assets/modules/FUNDING.yml.template"
+  }
+}

@@ -1,5 +1,21 @@
 # 验收记录
 
+## v0.3.0 · 模块组合与新手引导
+
+日期：2026-12-01。完成本地开发与验收，没有推送、公开发布或全局安装。
+
+| 项目 | 实际证据 | 边界 |
+| --- | --- | --- |
+| 模块与组合 | 34 个模块、45 个片段、12 种推荐组合；文件、变量、引用关系检查通过 | 数量不是创作质量评分；条件和实际文案由助手核对 |
+| 组合行为 | 27 项 unittest 通过，新增覆盖合并信息、触发条件、未知条件、非法输入、路径逃逸、原文件保护和独立目录运行 | 合成失败用例和本项目示例；不等于 12 类真实项目均试用 |
+| 原有能力 | 12 个整页模板均可填充，原脚本测试继续通过 | 没有改变旧模板输入和路径 |
+| 完整例子 | 引导版 9 个区块，紧凑版 5 个区块；同样覆盖 14 类必要信息，清单复现与成品逐字一致 | `covers` 只是声明，另有作者内容走查；不是独立读者测试 |
+| 文档与包规范 | Skill 官方格式验证通过，29 份非模板 Markdown 的静态检查无发现 | 外链未做全量在线检查，静态检查器不是完整 Markdown 解析器 |
+| 展示 | 新对比 PNG 从两份清单读取首屏文字，实际查看并修正了英文断词与标点换行 | 原创排版示意；未验证 GitHub 深浅色、手机真实显示 |
+| 读者路径 | 定位、效果、使用条件、开始、成功标志、失败恢复六项作者走查已记录 | 主要创作未另启独立模型会话；用户另一个真实工具仍待试用 |
+
+完整覆盖和事实依据见[示例走查记录](../examples/modular/review.md)。新组合器从 Skill 自带资源运行，不依赖仓库根目录的开发脚本；复制到隔离目录后已经实际执行。
+
 ## v0.2.0 · 赞助与商业合作模块
 
 日期：2026-12-01。
@@ -34,12 +50,14 @@
 python3 -m unittest discover -s tests -v
 python3 skills/github-showcase/scripts/check_readme.py README.md --root .
 python3 skills/github-showcase/scripts/check_readme.py README.zh-CN.md --root .
+python3 skills/github-showcase/scripts/compose_readme.py --manifest examples/modular/guided.plan.json --check
+python3 skills/github-showcase/scripts/compose_readme.py --manifest examples/modular/compact.plan.json --check
 ```
 
 极简示例可用 `examples/minimal/facts.json` 与 `11-minimal.md` 生成到一个不存在的文件。已有输出会被保护。
 
 ## 下一次验收
 
-选择一个用户实际准备开源的工具，直接读它的源码、安装入口和已有素材；采用一种模板完成草稿。检查“陌生读者能否理解用途并照说明开始使用”，再根据发现修订 Skill。真实截图、有效下载入口和平台渲染按该项目的授权与状态补验。
+选择一个用户实际准备开源的工具，直接读它的源码、安装入口和已有素材；按实际条件选择模块、版式与组合完成草稿。检查“陌生读者能否理解用途并照说明开始使用”，再根据发现修订 Skill。真实截图、有效下载入口和平台渲染按该项目的授权与状态补验。
 
 未包含：GitHub 远程发布、GitHub 页面真实渲染、真实产品首次试用、其他助手运行、任何付费图片或视频调用。

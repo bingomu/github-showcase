@@ -1,0 +1,9 @@
+## {{HEADING}}
+
+{{SMALL_TASK}}
+
+{{STEPS}}
+
+**{{SUCCESS_LABEL}}** {{EXPECTED_RESULT}}
+
+{{NEXT_STEP}}

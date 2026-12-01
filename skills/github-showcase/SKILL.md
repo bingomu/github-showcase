@@ -1,6 +1,6 @@
 ---
 name: github-showcase
-description: 为准备开源或更新介绍的 GitHub 项目编写基于事实的 README 与配套展示材料。按读者、项目类型和素材选择多种内容及图文模板，支持中英文、截图说明、徽章、仓库简介与发布说明；局部修改保持局部范围。
+description: 为 GitHub 项目创建或改善易懂的 README 与发布介绍。根据读者、事实和条件选择核心、条件必需及可选模块，组合多种图文版式，支持中英文和赞助展示；局部修改保持局部范围。
 ---
 
 # GitHub Showcase
@@ -27,15 +27,21 @@ description: 为准备开源或更新介绍的 GitHub 项目编写基于事实�
 
 确认主要读者和一个主要动作（下载、试用、安装、调用、浏览示例、贡献）。能从项目判断时直接选择；仅在缺口改变结果时询问。语言沿用用户要求；双语使用分开的文件并保留相互链接。
 
-### 2. 选择结构，再选择视觉
+### 2. 选择模块，再组合页面
 
-读 [模板目录](references/template-catalog.md)，选 **一个主要结构**。再从 [视觉与素材](references/visuals.md) 选与品牌和素材相符的视觉方式。结构、视觉和语言是独立选择，不能把同一骨架换颜色就算新模板。
+读 [模块目录](references/module-catalog.md) 与 [组合规则](references/composition.md)。先覆盖定位、价值、效果、入口、条件、帮助与许可六类核心信息，再按实际项目条件补齐必要模块，最后选择有用且有事实的可选模块。核心信息允许合并，不要求每项一个标题。12 种 [推荐组合](references/template-catalog.md) 提供阅读顺序，不限制模块选择。
+
+按 [小白阅读与验收](references/beginner-review.md) 写清推荐路径、操作位置和成功标志。根据读者的任务选择术语深度；有代码的专业项目也要让首次接入者少猜步骤。没有安装包、在线体验或首次配置能力时，诚实说明产品缺口，不用包装冒充已有能力。
+
+再从 [模块版式](references/layout-recipes.md) 与 [视觉素材](references/visuals.md) 选择同一品牌下的呈现方式。模块、版式、组合与语言独立，不能把同一骨架换颜色就算新方案。
 
 赞助与商业合作属于可组合模块，不另算一种项目模板。制作完整介绍或发布包时，检查已有赞助、捐赠、广告和合作入口；根据用户目标补充，事实不足时列为可选项，不阻塞正文。涉及这些内容时读 [赞助与广告模块](references/sponsorship-and-ads.md)，选择 `assets/modules/` 中相关片段。局部修改不扩大成商业模块盘点。
 
-模板在 `assets/templates/`；选中后只读相关的一个文件。它是可裁剪的起点，不是固定章节清单。填充或删除每个双大括号变量，没有证据的模块删除或改成明确的限制。模板内的编辑注释只供制作，交付时移除。
+模块及其资料要求、启用条件、位置、版式和验收记录在 `assets/module-library.json`；用 `scripts/compose_readme.py --describe 模块ID` 按需读取。新模块片段在 `assets/blocks/`，商业片段保留在 `assets/modules/`。原有 `assets/templates/` 整页模板继续兼容。填充或删除每个双大括号变量，没有证据的可选内容删除，必要信息缺口明确记录。模板内的编辑注释只供制作，交付时移除。
 
 如需要机械填充，可用 `scripts/render_template.py TEMPLATE --facts FACTS.json --output OUTPUT.md`。JSON 的键对应模板变量，值为已写好的 Markdown；脚本不会推断项目事实。输出文件已存在时拒绝覆盖，先生成旁路草稿再审阅合并。
+
+需要可复现的模块组合时，由助手准备内部清单并使用 `scripts/compose_readme.py --manifest PLAN.json --output README.draft.md`；不把填写 JSON 交给用户。先用 `--check` 检查声明的核心与条件覆盖。条件未知必须保留未知；`covers` 只表示编辑者声明，不证明实际内容完整。
 
 ### 3. 让图文回答读者的问题
 
@@ -58,6 +64,8 @@ GitHub 兼容约束、素材清单及可复用片段见 [视觉与素材](refere
 ### 5. 验证并交付
 
 运行 `python3 <skill-path>/scripts/check_readme.py <README-path> --root <repo-root>`。它只做静态检查，不证明功能、远程链接、GitHub 渲染或安装成功。模板文件不作为成品检查。
+
+完整交付还应检查 [小白阅读与验收](references/beginner-review.md) 的六个问题，以及 [模块版式](references/layout-recipes.md) 的整页视觉要求。模块覆盖、作者走查、实际运行和独立用户反馈分别记录，不用文件数量或脚本通过代替理解与审美判断。
 
 根据授权在隔离目录运行必要的安装 / 使用例子；命令涉及费用、外部修改或用户数据时保留待验。实际查看受影响 README 的首屏、图片大小、深浅色与窄屏；没有 GitHub 可用预览时，标注本地近似预览，不声称 GitHub 验收通过。
 

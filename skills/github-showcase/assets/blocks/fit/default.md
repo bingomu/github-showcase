@@ -1,0 +1,5 @@
+## {{HEADING}}
+
+{{SUITABLE_CASES}}
+
+{{UNSUITABLE_CASES}}

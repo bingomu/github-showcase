@@ -1,0 +1,229 @@
+{
+  "product": {
+    "label": "产品展示",
+    "suggested_order": [
+      "identity",
+      "navigation",
+      "evidence",
+      "value",
+      "fit",
+      "requirements",
+      "downloads",
+      "costs",
+      "data-permissions",
+      "action",
+      "setup",
+      "first-success",
+      "troubleshooting",
+      "lifecycle",
+      "help-license"
+    ],
+    "preferred_variants": {
+      "evidence": "image",
+      "action": "steps"
+    }
+  },
+  "terminal": {
+    "label": "命令行",
+    "suggested_order": [
+      "identity",
+      "value",
+      "evidence",
+      "requirements",
+      "costs",
+      "data-permissions",
+      "action",
+      "first-success",
+      "troubleshooting",
+      "developer",
+      "help-license"
+    ],
+    "preferred_variants": {
+      "evidence": "code",
+      "action": "command"
+    }
+  },
+  "library": {
+    "label": "开发库",
+    "suggested_order": [
+      "identity",
+      "value",
+      "evidence",
+      "requirements",
+      "costs",
+      "action",
+      "first-success",
+      "developer",
+      "ecosystem",
+      "help-license"
+    ],
+    "preferred_variants": {
+      "evidence": "code",
+      "action": "command"
+    }
+  },
+  "before-after": {
+    "label": "前后对照",
+    "suggested_order": [
+      "identity",
+      "evidence",
+      "value",
+      "comparison",
+      "requirements",
+      "costs",
+      "action",
+      "first-success",
+      "reproducibility",
+      "help-license"
+    ],
+    "preferred_variants": {
+      "evidence": "before-after"
+    }
+  },
+  "workflow": {
+    "label": "工作流",
+    "suggested_order": [
+      "identity",
+      "value",
+      "evidence",
+      "requirements",
+      "costs",
+      "data-permissions",
+      "action",
+      "setup",
+      "first-success",
+      "troubleshooting",
+      "help-license"
+    ],
+    "preferred_variants": {
+      "evidence": "steps"
+    }
+  },
+  "gallery": {
+    "label": "作品集",
+    "suggested_order": [
+      "identity",
+      "value",
+      "evidence",
+      "navigation",
+      "requirements",
+      "costs",
+      "action",
+      "first-success",
+      "cases",
+      "help-license"
+    ],
+    "preferred_variants": {
+      "evidence": "gallery"
+    }
+  },
+  "local-first": {
+    "label": "本地工具",
+    "suggested_order": [
+      "identity",
+      "value",
+      "evidence",
+      "requirements",
+      "data-permissions",
+      "costs",
+      "action",
+      "first-success",
+      "lifecycle",
+      "troubleshooting",
+      "help-license"
+    ],
+    "preferred_variants": {
+      "evidence": "image"
+    }
+  },
+  "research": {
+    "label": "研究实验",
+    "suggested_order": [
+      "identity",
+      "value",
+      "requirements",
+      "evidence",
+      "reproducibility",
+      "costs",
+      "action",
+      "first-success",
+      "developer",
+      "help-license"
+    ],
+    "preferred_variants": {
+      "evidence": "code"
+    }
+  },
+  "collection": {
+    "label": "资源集合",
+    "suggested_order": [
+      "identity",
+      "value",
+      "navigation",
+      "evidence",
+      "requirements",
+      "action",
+      "first-success",
+      "community",
+      "help-license"
+    ],
+    "preferred_variants": {
+      "evidence": "gallery"
+    }
+  },
+  "platform": {
+    "label": "多模块平台",
+    "suggested_order": [
+      "identity",
+      "value",
+      "evidence",
+      "architecture",
+      "requirements",
+      "costs",
+      "data-permissions",
+      "action",
+      "setup",
+      "first-success",
+      "developer",
+      "lifecycle",
+      "help-license"
+    ],
+    "preferred_variants": {
+      "evidence": "steps"
+    }
+  },
+  "minimal": {
+    "label": "极简工具",
+    "suggested_order": [
+      "identity",
+      "value",
+      "evidence",
+      "requirements",
+      "action",
+      "first-success",
+      "help-license"
+    ],
+    "preferred_variants": {
+      "evidence": "code",
+      "action": "links"
+    }
+  },
+  "story": {
+    "label": "创作故事",
+    "suggested_order": [
+      "identity",
+      "origin",
+      "value",
+      "evidence",
+      "requirements",
+      "costs",
+      "action",
+      "first-success",
+      "comparison",
+      "help-license"
+    ],
+    "preferred_variants": {
+      "evidence": "image"
+    }
+  }
+}

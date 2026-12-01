@@ -1,0 +1,5 @@
+## {{HEADING}}
+
+{{COMPARISON_AND_BASIS}}
+
+{{TRADEOFFS}}

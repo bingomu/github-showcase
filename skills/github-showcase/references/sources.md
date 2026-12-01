@@ -13,6 +13,10 @@
 
 ## 阅读参考
 
+- [NN/g：Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/)：将基础路径与按需深入的内容分开；本项目将其用于 README 组织，并不等于做过 GitHub 读者实验。
+- [NN/g：Recognition and Recall](https://www.nngroup.com/articles/recognition-and-recall/)：用明确选项、操作上下文和预期结果减少读者猜测。
+- [GitHub：Healthy contributions](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions)：帮助、贡献与社区资料可使用独立文件，README 保留入口。
+
 - [LocalSend](https://github.com/localsend/localsend)：观察应用截图、不同系统下载与故障处理的分工。
 - [fzf](https://github.com/junegunn/fzf)：观察终端工具的演示、安装路径和实际组合用法。
 - [pekral/github-readme-generator](https://github.com/pekral/github-readme-generator)：现有 README Skill 的事实核对思路与边界。
