@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Copy only the skill package; never merge into an existing installation."""
 import argparse
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -16,7 +17,8 @@ def install(source, destination):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dest", type=Path, default=Path.home() / ".codex/skills/github-showcase")
+    codex_directory = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").expanduser()
+    parser.add_argument("--dest", type=Path, default=codex_directory / "skills/github-showcase")
     args = parser.parse_args(argv)
     source = Path(__file__).resolve().parents[1] / "skills/github-showcase"
     try:
@@ -24,7 +26,7 @@ def main(argv=None):
     except OSError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1
-    print(f"Installed {destination}\nOpen a new Codex session to discover $github-showcase.")
+    print(f"Installed {destination}\nUse $github-showcase on your next Codex turn; open a new session if it is not listed yet.")
     return 0
 
 

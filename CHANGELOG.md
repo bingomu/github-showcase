@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 — 2026-12-01
+
+First public release, retaining the existing module library and examples.
+
+- Added publishing and verification guidance for repository creation, releases, live pages, and fresh-download acceptance.
+- Added on-demand repository maintenance guidance and a read-only, repository-scoped GitHub health helper. Missing access is reported as unavailable, not as zero findings.
+- Added public installation instructions, issue templates, private security reporting guidance, and CI checks on Python 3.9 and 3.13.
+- Added deterministic standalone Skill ZIP packaging with SHA256 checksums; the local installer respects `CODEX_HOME` and preserves existing installations.
+- No background monitoring, automatic public replies or automatic merging is enabled by installation.
+
 ## 0.3.0 — 2026-12-01
 
 - Added a module library with 6 core, 12 conditional and 16 optional information modules, including the existing eight commercial modules; 45 Markdown variants and 12 recommended compositions are available.

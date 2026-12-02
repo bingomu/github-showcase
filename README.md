@@ -1,121 +1,115 @@
 # GitHub Showcase
 
-Turn a finished tool into a GitHub project people can understand and start using.
+Help people understand your open-source project, start using it, and find their way back when something breaks.
+
+A Codex skill for clear project introductions, authorized GitHub publishing, and on-demand repository maintenance.
 
 English · [简体中文](README.zh-CN.md)
 
-[Get started](#get-started) · [Compare complete introductions](examples/modular/README.md) · [Explore 34 modules](skills/github-showcase/references/module-catalog.md)
+[Install](#install) · [Complete examples](examples/modular/README.md) · [34 modules](skills/github-showcase/references/module-catalog.md) · [Releases](https://github.com/bingomu/github-showcase/releases)
 
-## One project in, a useful introduction out
+## Tell the assistant what you want
 
-Provide a project directory, its audience, and any existing screenshots or demos. The skill inspects the evidence, chooses a structure, writes the copy, arranges the media, and checks the local deliverables.
+| Your request | What the skill helps deliver |
+| --- | --- |
+| “Make this project easy to understand” | A factual README, a suitable reading order, media placement, and a first-use path |
+| “Publish this project to GitHub” | Reviewed files, repository and release operations within your authorization, followed by page and fresh-download checks |
+| “Check this repository's feedback” | A scoped review of issues, PRs, workflow failures and notifications, with actions limited to your instructions |
 
-- **34 modules selected for the project.** Six core information areas, twelve conditional requirements, and sixteen optional modules. Related information can share a section.
-- **12 recommended reading paths.** Applications lead with results, CLIs with commands and output, libraries with a working call, and collections with useful entry points. Original full-page templates remain compatible.
-- **A clear first task.** Explain where to act, what to choose, what success looks like, and how to recover; cover costs, permissions, updates and removal when relevant.
-- **Separate structure, visual direction, and language.** Use distinct layouts for the same project and maintain separate English and Chinese READMEs.
-- **Evidence behind the presentation.** Actual screenshots, valid destinations, supported features, and clear limitations.
-- **Optional release materials.** Repository descriptions, suggested topics, social preview plans, release copy, and contribution guidance when needed.
-- **Funding and commercial modules.** Voluntary support, sponsor walls, tiers, featured sponsors, banner/text advertisements, affiliate disclosures, and in-kind credits; plus a partnership page and funding-button template. [View the labeled demo](examples/sponsorship/README.md).
-- **Respect existing work.** A small edit stays small; hand-written instructions are preserved.
+The skill inspects your project and chooses the necessary modules. You do not need to fill in JSON or learn a template language.
 
-## Compare two complete introductions to the same project
+## See the difference
 
-| Approach | Reading path | Full example |
-| --- | --- | --- |
-| Guided | See the outcome, then complete a first task; nine sections | [Guided edition](examples/modular/guided.md) |
-| Compact | Read the conditions and start; five combined sections | [Compact edition](examples/modular/compact.md) |
+Two complete introductions use the same project facts. The [guided edition](examples/modular/guided.md) uses nine sections; the [compact edition](examples/modular/compact.md) uses five. Both cover the same fourteen information areas.
 
-Both use the same project facts and cover fourteen required information areas. Reproducible composition manifests are included; users do not need to write them. The [three original examples](examples/README.md) and [twelve recommended compositions](skills/github-showcase/references/template-catalog.md) remain available.
+![Opening excerpts showing guided and compact reading orders for the same project](docs/assets/modular-comparison.png)
 
-![Guided and compact opening excerpts using the same facts with different reading orders and combined information](docs/assets/modular-comparison.png)
+*An original layout illustration based on the v0.3 examples, not a GitHub screenshot. The linked Markdown files contain the complete examples. Examples and detailed authoring references are currently in Chinese; this page provides the English usage path.*
 
-*Original opening-excerpt illustration, not a GitHub screenshot. The linked Markdown files contain the complete introductions.*
+## Install
 
-Examples and authoring references are currently written in Chinese. This README provides the English overview and usage path; the assistant can produce either language.
-
-## Get started
-
-Use a skill-compatible assistant with local file access. The workflow below targets Codex; the skill does not provide a model or require a paid API. Assistant subscriptions and optional services have separate costs. Python 3.9+ is needed only for optional helper scripts. The assistant reads the specified project; data handling depends on the host and connected services. Exclude credentials and real user data first.
-
-**Try without installing:** open this repository in Codex and ask:
+In Codex, ask:
 
 ```text
-Read skills/github-showcase/SKILL.md and use it to prepare a GitHub introduction
-for this project. Inspect the actual features and assets, select the necessary
-modules and layouts, and deliver README.draft.md with a media plan. Preserve
-the existing README and report verified facts and outstanding checks.
+Use skill-installer to install the github-showcase skill from
+https://github.com/bingomu/github-showcase/tree/main/skills/github-showcase
+Keep any existing installation unchanged.
 ```
 
-Open the resulting draft: it should explain the purpose, provide a starting path, and state current limits. See [usage and maintenance](examples/modular/usage.md) for troubleshooting, backup, updates and removal.
+Use `$github-showcase` on your next turn; if it is not listed yet, open a new session. Installation applies to your user environment, so you can use it in other projects.
 
-**Install for Codex:** run from this repository:
+<details>
+<summary>Manual installation or a pinned version</summary>
+
+Download the standalone Skill ZIP from [Releases](https://github.com/bingomu/github-showcase/releases), verify its adjacent SHA256 file if needed, and copy the extracted `github-showcase` folder into your Codex skills directory. The ZIP contains the skill itself; GitHub's automatic source archives contain the entire repository.
+
+Alternatively, clone the repository and run its installer:
 
 ```bash
+git clone https://github.com/bingomu/github-showcase.git
+cd github-showcase
 python3 scripts/install_skill.py
 ```
 
-The installer copies the self-contained skill to `~/.codex/skills/github-showcase` and refuses to overwrite an existing destination. `--dest` selects the final skill directory. Then invoke it in a new Codex session:
+The destination is `$CODEX_HOME/skills/github-showcase`, or `~/.codex/skills/github-showcase` when `CODEX_HOME` is unset. `--dest` selects a different final skill directory. Existing files are never merged or overwritten.
+
+For repeatable installation, select a specific Release tag instead of the moving `main` branch.
+
+</details>
+
+## Use it in your project
+
+Open the project you want to introduce in Codex, then ask:
 
 ```text
-Use $github-showcase to prepare English and Chinese READMEs for this tool.
-Show two distinct first-screen options using the same assets, and wait for
-my choice before completing the full README.
+Use $github-showcase to prepare a GitHub README for this project.
+Write for someone seeing it for the first time. Inspect the real features
+and existing screenshots, choose the useful modules, and save a separate
+README draft. Explain what was verified and what still needs evidence.
 ```
 
-The development run did not automatically install the skill globally.
+You should receive a readable draft, media placement or a missing-assets list, and verification notes. Review the purpose, starting steps and limitations before accepting the draft. To compare designs first, add: “Show two distinct opening options using the same facts and wait for my choice.”
 
-## Ask for the result you need
+To publish, identify the target account, repository and visibility:
 
-| Request | Deliverable |
-| --- | --- |
-| “Audit the README without changing it” | Concrete findings about evidence, structure, links, and media |
-| “Write an introduction for this tool” | Module and layout choices, copy, media arrangement, and a local draft |
-| “Fix only the installation section” | A scoped correction based on the actual project |
-| “Prepare the open-source release materials” | The README and relevant repository or release copy |
-
-## Helper scripts
-
-Check declared module coverage and unresolved conditions:
-
-```bash
-python3 skills/github-showcase/scripts/compose_readme.py \
-  --manifest examples/modular/guided.plan.json --check
+```text
+Use $github-showcase to publish this project as a public repository under
+my specified GitHub account. Preserve the existing license. Complete the
+repository page and appropriate release, then verify the live page and
+installation from a fresh download. Return the actual links and results.
 ```
 
-Use the same manifest with `--output` to create a new draft. See [composition rules](skills/github-showcase/references/composition.md). Coverage declarations are editorial claims; the tool does not understand or verify their meaning.
+To check maintenance without changing public state:
 
-Check this repository's README:
-
-```bash
-python3 skills/github-showcase/scripts/check_readme.py README.md --root .
+```text
+Use $github-showcase to check OWNER/REPO for open feedback, pull requests,
+failed checks and notifications. Summarize what needs attention and prepare
+proposed fixes. Do not send replies, merge, close items or change notifications.
 ```
 
-Fill a template with reviewed Markdown facts:
+## Choose content for the reader
 
-```bash
-python3 skills/github-showcase/scripts/render_template.py \
-  skills/github-showcase/assets/templates/11-minimal.md \
-  --facts examples/minimal/facts.json \
-  --output examples/minimal/README.generated.md
-```
+- **6 core information areas:** identity, value, evidence, a starting point, conditions, and help/license. They can share sections.
+- **12 conditional areas:** first success, downloads, setup, costs, data and permissions, troubleshooting, lifecycle, integration, reproducibility, community, changes and navigation.
+- **16 optional modules:** comparisons, cases, ecosystem, roadmap, architecture, story, fit, accessibility, and eight support/sponsor/advertising modules.
+- **45 snippet variants and 12 recommended compositions**, with the original twelve full-page templates preserved.
 
-Existing output files are protected. The JSON demonstrates mechanical substitution; the assistant normally does the editorial work, so users do not need to write JSON.
+See the [module catalog](skills/github-showcase/references/module-catalog.md), [composition rules](skills/github-showcase/references/composition.md), and [clearly fictional sponsorship demo](examples/sponsorship/README.md). No sponsors, testimonials, download links or product screenshots are invented.
 
-## Status and limits
+## Requirements and limits
 
-**v0.3.0, local edition**, with a module library, conditional rules, 45 snippet variants, 12 recommended compositions and complete examples. The project has not been published to GitHub or evaluated on the user's first real tool yet.
+Use an assistant that can read local files and follow a Skill. This package targets Codex; other hosts have not been validated. Python 3.9+ is needed only for helper scripts. Publishing and maintenance additionally need an authenticated GitHub tool or CLI with appropriate access.
 
-- The checker covers common Markdown/HTML links, image alt text, local paths, and unresolved variables. It is not a complete Markdown parser, does not fetch remote links, and cannot verify product claims.
-- PNG previews illustrate structure; they do not establish GitHub rendering compatibility.
-- No paid API is required by the skill itself. Assistant subscriptions, optional image generation, and external services have their own costs.
-- Publishing, pushing, creating releases, and changing repository settings follow the user's current authorization.
-- The package has been prepared and checked for the Codex workflow; other compatible assistants have not been tested.
+The skill does not include a model or require a paid model API. Your assistant and optional services have their own costs. The assistant reads the project you select; data handling depends on that host and its connected services, so this is not an all-offline guarantee. Exclude credentials and private user data from publishable content.
 
-## Contribute
+Static checks cannot prove product functionality, factual accuracy or good design. Maintenance runs when invoked; no background monitor, scheduled model usage or automatic replies are enabled by installation.
 
-See [contributing](CONTRIBUTING.md), the [project board](TASKS.md), [validation notes](docs/validation.md), and [sources](skills/github-showcase/references/sources.md). Useful feedback includes a real project, the chosen modules, and the step where a reader became confused or could not get started.
+## Help, updates and contribution
 
-[MIT License](LICENSE). Preview artwork is original; external projects are research references only.
+[Report a problem or suggest an improvement](https://github.com/bingomu/github-showcase/issues) with your Skill version, assistant, steps and a sanitized example. Use the [private security channel](SECURITY.md) for vulnerabilities. Independently maintained; no response-time commitment.
+
+Before updating, back up your installed folder and compare any custom changes. Install the new version to a separate location first. To uninstall, remove only the verified `github-showcase` Skill folder; generated project files remain in their own projects. See [usage and maintenance](docs/usage.md), [contributing](CONTRIBUTING.md), [validation](docs/validation.md), [changelog](CHANGELOG.md) and [sources](skills/github-showcase/references/sources.md).
+
+[MIT License](LICENSE). Preview artwork is original. External projects are references, not endorsements.
 
 © 2026 · Made by Genzo · [X](https://x.com/robinham) · [GitHub](https://github.com/bingomu)

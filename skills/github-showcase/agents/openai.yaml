@@ -1,4 +1,4 @@
 interface:
   display_name: "GitHub Showcase"
-  short_description: "按读者与项目条件组合模块，制作易懂、清楚的双语 GitHub 项目介绍"
-  default_prompt: "用 $github-showcase 检查当前项目，为首次接触它的读者选择必要模块和合适版式，制作可审阅的 GitHub README 与图文材料。"
+  short_description: "制作易懂的 GitHub 项目介绍，按授权发布版本并检查项目反馈与通知"
+  default_prompt: "用 $github-showcase 为当前项目制作易懂的 GitHub 介绍，按我的授权完成发布验收或检查后续反馈。"

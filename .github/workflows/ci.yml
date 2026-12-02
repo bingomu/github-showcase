@@ -1,0 +1,32 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.9', '3.13']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test helpers and isolated installations
+        run: python -m unittest discover -s tests -v
+      - name: Check finished documentation
+        run: python scripts/check_docs.py
+      - name: Check composition examples
+        run: |
+          python skills/github-showcase/scripts/compose_readme.py --manifest examples/modular/guided.plan.json --check
+          python skills/github-showcase/scripts/compose_readme.py --manifest examples/modular/compact.plan.json --check

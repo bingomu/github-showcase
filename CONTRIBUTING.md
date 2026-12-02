@@ -14,7 +14,7 @@ python3 skills/github-showcase/scripts/check_readme.py README.md --root .
 python3 skills/github-showcase/scripts/check_readme.py README.zh-CN.md --root .
 ```
 
-可以先在本地提交修改。仓库尚未公开时没有可用的公开 Issue 入口；不要把规划中的仓库 URL 当成已存在地址。
+可以通过 [Issues](https://github.com/bingomu/github-showcase/issues) 提交脱敏反馈，或用 Pull Request 提交修改。安全问题使用 [私密反馈](SECURITY.md)。不承诺固定响应时间；说明一个真实读者问题和实际验证结果，通常比增加模板数量更有帮助。
 
 预览图片已经包含在仓库中，使用 Skill 不需要生成图片。维护预览时，`scripts/build_previews.py` 需要 Pillow 和本机有合法使用权的中文字体；可用 `--font` 指定字体文件。脚本生成的是版式示意，不是 Markdown 渲染器，图片中的结构变化需和示例同步。
 
