@@ -1,5 +1,7 @@
 # 同一项目，按模块组成两种介绍
 
+需要英文示例时，查看新增的 [English guided edition](english/guided.md) 和 [English compact edition](english/compact.md)，其独立英文配图用于默认英文首页。下方中文示例保留原版本内容。
+
 这是一组 v0.3 发布前的历史示例，保留清单与成品的可复现对应关系。其中的“尚未发布”等状态只对应当时；当前能力与安装入口见[仓库首页](../../README.zh-CN.md)。
 
 两份完整成品都使用 GitHub Showcase v0.3.0 的同一组功能、条件和限制。差别是阅读顺序、信息合并与引导程度。

@@ -1,5 +1,19 @@
 # 验收记录
 
+## v0.5.0 · 英文配图与多平台
+
+日期：2026-12-01。英文首页使用独立英文图，中文首页保留中文图；配图语言一致性已加入核心 Skill、编辑规范和视觉验收。
+
+- 38 项 unittest 通过，包括各宿主目标目录、完整包一致性、不覆盖已有安装、`DSH_HOME`、自定义目标、只读预演，以及 Kimi 保留已有通用目录而不隐藏其他技能。
+- 40 份文档静态检查及 Skill 格式校验通过。中英文 4 份组合清单均可复现成品；新增英文引导版和紧凑版分别为 9 / 5 个区块，覆盖相同 15 类信息。
+- 实际查看新英文 PNG：标题、演示内容、说明均为英文，无裁切溢出；它是来源可复现的排版示意，不是产品截图。
+- 官方文档核对 Claude Code、DeepSeek Harness、Antigravity、WorkBuddy、ZCode、Kimi Code 和 Orca 的接入方式，来源随包保留在 [hosts.md](../skills/github-showcase/references/hosts.md)。安装器只复制明确选定的一份，不改其他客户端设置。
+- 已通过 GitHub API 读回含中文的双语 About，保留英文定位。
+
+这些测试在隔离目录运行，并不等于所有真实客户端都启动并完成了一轮模型任务。WorkBuddy 上传界面、各客户端自动发现、远程 Orca 会话和非 Codex 模型执行仍未实机验收。没有为本次更新安装其他助手或触发付费模型调用。
+
+远程发布、实际页面与新版安装结果将在完成后补记。
+
 ## v0.4.0 · 公开首发与安装
 
 日期：2026-12-01（美国洛杉矶；线上记录为 12 月 2 日 UTC）。[公开仓库](https://github.com/bingomu/github-showcase)与 [v0.4.0 Release](https://github.com/bingomu/github-showcase/releases/tag/v0.4.0) 已发布，沿用 MIT 许可。

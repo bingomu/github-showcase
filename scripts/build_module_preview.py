@@ -20,7 +20,9 @@ from compose_readme import compose
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--font', type=Path)
+    parser.add_argument('--language', choices=['en', 'zh-CN'], default='zh-CN')
     args = parser.parse_args()
+    english = args.language == 'en'
     candidates = [args.font] if args.font else [
         Path('/System/Library/Fonts/STHeiti Light.ttc'),
         Path('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'),
@@ -55,9 +57,12 @@ def main():
     def plain(text):
         return re.sub(r'\[([^\]]+)\]\([^\)]+\)', r'\1', text).replace('**', '').replace('`', '')
 
-    write(64, 48, '相同事实，两种阅读方式', 48)
-    write(64, 118, 'GitHub Showcase · 模块可以合并，重要信息始终保留', 26, muted)
+    write(64, 48, 'Same facts. Two ways to read.' if english else '相同事实，两种阅读方式', 48)
+    write(64, 118, 'GitHub Showcase · Combine sections. Keep the information people need.' if english else 'GitHub Showcase · 模块可以合并，重要信息始终保留', 26, muted)
     layouts = [
+        ('guided', 'See the result. Start step by step.', '9 sections · For first-time readers', 4),
+        ('compact', 'Check the essentials. Get started.', '5 sections · For experienced readers', 3),
+    ] if english else [
         ('guided', '先看成果，再一步步开始', '9 个区块 · 适合首次使用', 4),
         ('compact', '看清条件，直接开始', '5 个区块 · 适合熟悉助手的人', 3),
     ]
@@ -66,9 +71,10 @@ def main():
         write(x, 200, title, 30, green)
         write(x, 247, caption, 23, muted)
         draw.rounded_rectangle((x, 305, x + 894, 1575), radius=12, fill='white', outline=line, width=2)
-        write(x + 34, 334, name + '.md · 首屏节选', 21, muted)
+        write(x + 34, 334, name + ('.md · Opening excerpt' if english else '.md · 首屏节选'), 21, muted)
         draw.line((x + 34, 382, x + 860, 382), fill=line, width=1)
-        manifest = json.loads((ROOT / 'examples/modular' / (name + '.plan.json')).read_text(encoding='utf-8'))
+        source_folder = ROOT / 'examples/modular' / ('english' if english else '')
+        manifest = json.loads((source_folder / (name + '.plan.json')).read_text(encoding='utf-8'))
         # Validate the complete source before choosing the visible excerpt.
         compose(manifest)
         from render_template import render
@@ -103,9 +109,9 @@ def main():
                 y += gap
         if y > 1510:
             raise RuntimeError(f'{name} excerpt overflows: {y}; shorten excerpt or expand canvas')
-        write(x + 34, 1523, '完整内容见对应 Markdown 文件', 21, muted)
-    write(64, 1614, '原创排版示意，非 GitHub 实际截图。文字取自同一项目的完整成品，未包含全部后续模块。', 23, muted)
-    path = ROOT / 'docs/assets/modular-comparison.png'
+        write(x + 34, 1523, 'Read the complete Markdown example for all sections.' if english else '完整内容见对应 Markdown 文件', 21, muted)
+    write(64, 1614, 'Original layout illustration, not a GitHub screenshot. Excerpts from the complete English examples.' if english else '原创排版示意，非 GitHub 实际截图。文字取自同一项目的完整成品，未包含全部后续模块。', 23, muted)
+    path = ROOT / 'docs/assets' / ('modular-comparison.en.png' if english else 'modular-comparison.png')
     im.save(path, optimize=True)
     print('Created', path.relative_to(ROOT))
 

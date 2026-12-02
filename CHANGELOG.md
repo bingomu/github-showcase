@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — 2026-12-01
+
+- Replaced the English homepage's Chinese illustration with a source-derived English illustration and two complete English examples. Kept the Chinese page's Chinese asset.
+- Made page-matched image text, captions and alt text a core Skill rule, including truthful handling of screenshots from products without a translated UI.
+- Made the core workflow host-independent. Added documented routes for Codex, Claude Code, DeepSeek Harness, Antigravity, WorkBuddy, ZCode, Kimi Code, and agents running in Orca or other workbenches.
+- Added selected-host installation and a dry run. Preserved existing installations, custom destinations and Codex defaults; Kimi installation respects its existing generic root.
+- Added bilingual GitHub About text. Documented compatibility is distinguished from actual client validation.
+
 ## 0.4.0 — 2026-12-01
 
 First public release, retaining the existing module library and examples.

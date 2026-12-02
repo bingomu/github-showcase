@@ -31,3 +31,5 @@ jobs:
         run: |
           python skills/github-showcase/scripts/compose_readme.py --manifest examples/modular/guided.plan.json --check
           python skills/github-showcase/scripts/compose_readme.py --manifest examples/modular/compact.plan.json --check
+          python skills/github-showcase/scripts/compose_readme.py --manifest examples/modular/english/guided.plan.json --check
+          python skills/github-showcase/scripts/compose_readme.py --manifest examples/modular/english/compact.plan.json --check

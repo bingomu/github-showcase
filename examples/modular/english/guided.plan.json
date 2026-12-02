@@ -1,0 +1,115 @@
+{
+  "preset": "workflow",
+  "context": {
+    "runnable": true,
+    "multiple_downloads": false,
+    "requires_setup": true,
+    "has_costs": true,
+    "handles_data": true,
+    "known_problems": true,
+    "persistent_state": true,
+    "developer_reference": false,
+    "research_claims": false,
+    "accepts_contributions": true,
+    "published_versions": true,
+    "navigation_needed": true
+  },
+  "sections": [
+    {
+      "id": "identity",
+      "module": "identity",
+      "variant": "compact",
+      "facts": {
+        "NAME": "GitHub Showcase",
+        "ONE_SENTENCE": "Turn your open-source tool into a clear GitHub introduction that helps people understand it and get started.\n\nFor authors who have a working project but need help explaining it and choosing what to show."
+      }
+    },
+    {
+      "id": "navigation",
+      "module": "navigation",
+      "variant": "default",
+      "facts": {
+        "NAVIGATION_LINKS": "[Start with a draft](#start-with-a-draft) | [Compact edition](compact.md) | [Install the skill](../../../README.md#install)"
+      }
+    },
+    {
+      "id": "value",
+      "module": "value",
+      "variant": "scenarios",
+      "facts": {
+        "HEADING": "From a working tool to a useful introduction",
+        "SCENARIO_AND_RESULT": "Give the assistant your project and existing assets. Get a README draft that explains the purpose, shows the result and guides the first use.\n\n34 modules and 12 suggested compositions help cover setup, costs, permissions and support. No template form or JSON to fill in."
+      }
+    },
+    {
+      "id": "evidence",
+      "module": "evidence",
+      "variant": "gallery",
+      "facts": {
+        "HEADING": "See what you can get",
+        "SELECTED_WORK_AND_CONTEXT": "- [Compact edition](compact.md): the same facts with fewer sections.\n- [Fictional sponsor demo, in Chinese](../../sponsorship/README.md): optional commercial modules with explicit disclosures.\n- [Module catalog, in Chinese](../../../skills/github-showcase/references/module-catalog.md): what each module answers.\n\nThese are inspectable examples, not proof of independent user testing."
+      }
+    },
+    {
+      "id": "requirements",
+      "module": "requirements",
+      "variant": "compact",
+      "facts": {
+        "CONDITIONS_AND_LIMITS": "**Before you start:** use an assistant that can read local files and follow a Skill. See [host-specific installation](../../../skills/github-showcase/references/hosts.md). Python 3.9+ is needed only for optional helpers.\n\nThe Skill includes no model and needs no paid API of its own. Your assistant and optional services may cost money. Data handling depends on the host; exclude credentials and private user data."
+      },
+      "covers": [
+        "requirements",
+        "setup",
+        "costs",
+        "data-permissions"
+      ]
+    },
+    {
+      "id": "action",
+      "module": "action",
+      "variant": "steps",
+      "facts": {
+        "HEADING": "Start with a draft",
+        "RECOMMENDED_STEPS": "1. Open this repository in your assistant.\n2. Send the prompt below.\n3. Open `README.draft.md` and check its purpose, first steps and missing evidence.\n\n```text\nRead skills/github-showcase/SKILL.md.\nCreate an English README draft for this project.\nCheck the real features and choose useful modules.\nUse English illustrations; list missing evidence.\nSave README.draft.md and keep the original README.\n```\n\nSuccess means a reviewable draft and verification notes. Merge after review; publishing is a separate request. For another tool, give the assistant that project directory and the actual path to this Skill."
+      },
+      "covers": [
+        "action",
+        "first-success"
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "module": "troubleshooting",
+      "variant": "default",
+      "facts": {
+        "HEADING": "If something gets stuck",
+        "SYMPTOM_FIX_ENTRIES": "- Skill not found: confirm its path and ask the assistant to read `SKILL.md` directly.\n- Output already exists: choose a new draft filename.\n- Missing screenshot: list the gap; do not invent product evidence.",
+        "ESCALATION_PATH": "See [installation and host requirements](../../../skills/github-showcase/references/hosts.md)."
+      }
+    },
+    {
+      "id": "lifecycle",
+      "module": "lifecycle",
+      "variant": "default",
+      "facts": {
+        "HEADING": "Use it again",
+        "UPDATE_AND_MIGRATION": "Back up the installed Skill, compare local changes and install the new version separately. Existing directories are protected.",
+        "BACKUP_EXPORT_AND_RECOVERY": "Drafts and images remain in their own project. Back them up separately.",
+        "UNINSTALL_AND_DATA_EFFECTS": "Remove only the verified Skill installation. Project outputs are not deleted when the Skill is removed."
+      }
+    },
+    {
+      "id": "help-license",
+      "module": "help-license",
+      "variant": "compact",
+      "facts": {
+        "HELP_MAINTAINER_AND_LICENSE": "**Release and help:** Publishing and on-demand maintenance were added in v0.4.0; see the [changelog](../../../CHANGELOG.md). See [current releases](https://github.com/bingomu/github-showcase/releases) and [report a problem](https://github.com/bingomu/github-showcase/issues). Report vulnerabilities through the [security policy](../../../SECURITY.md). This is a maintained example, not independent user validation. See the [verification record](../../../docs/validation.md).\n\n[MIT License](../../../LICENSE). Copyright 2026. Made by Genzo. [X](https://x.com/robinham) | [GitHub](https://github.com/bingomu)"
+      },
+      "covers": [
+        "help-license",
+        "community",
+        "changelog"
+      ]
+    }
+  ]
+}

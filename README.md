@@ -2,11 +2,13 @@
 
 Help people understand your open-source project, start using it, and find their way back when something breaks.
 
-A Codex skill for clear project introductions, authorized GitHub publishing, and on-demand repository maintenance.
+A portable Agent Skill for clear project introductions, authorized GitHub publishing, and on-demand repository maintenance.
+
+Use it with **Codex, Claude Code, DeepSeek Harness, Antigravity, WorkBuddy, ZCode, Kimi Code**, and the assistants running inside **Orca** or other workbenches. [Choose your installation route](skills/github-showcase/references/hosts.md).
 
 English · [简体中文](README.zh-CN.md)
 
-[Install](#install) · [Complete examples](examples/modular/README.md) · [34 modules](skills/github-showcase/references/module-catalog.md) · [Releases](https://github.com/bingomu/github-showcase/releases)
+[Install](#install) · [Complete examples](examples/modular/english/guided.md) · [34 modules](skills/github-showcase/references/module-catalog.md) · [Releases](https://github.com/bingomu/github-showcase/releases)
 
 ## Tell the assistant what you want
 
@@ -20,38 +22,41 @@ The skill inspects your project and chooses the necessary modules. You do not ne
 
 ## See the difference
 
-Two complete introductions use the same project facts. The [guided edition](examples/modular/guided.md) uses nine sections; the [compact edition](examples/modular/compact.md) uses five. Both cover the same fourteen information areas.
+Two complete English introductions use the same project facts. The [guided edition](examples/modular/english/guided.md) uses nine sections; the [compact edition](examples/modular/english/compact.md) uses five. Both cover the same fifteen information areas.
 
-![Opening excerpts showing guided and compact reading orders for the same project](docs/assets/modular-comparison.png)
+![English opening excerpts showing guided and compact reading orders for the same project](docs/assets/modular-comparison.en.png)
 
-*An original layout illustration based on the v0.3 examples, not a GitHub screenshot. The linked Markdown files contain the complete examples. Examples and detailed authoring references are currently in Chinese; this page provides the English usage path.*
+*An original layout illustration, not a GitHub screenshot. The linked English Markdown files contain the complete examples. Detailed editorial references and the historical Chinese examples remain available in Chinese.*
 
 ## Install
 
-In Codex, ask:
+Ask your assistant to install the Skill for the application you are using:
 
 ```text
-Use skill-installer to install the github-showcase skill from
+Install the github-showcase skill for this assistant from
 https://github.com/bingomu/github-showcase/tree/main/skills/github-showcase
-Keep any existing installation unchanged.
+Follow this assistant's supported installation method. Keep any existing
+installation unchanged, and verify that the session can load the skill.
 ```
 
-Use `$github-showcase` on your next turn; if it is not listed yet, open a new session. Installation applies to your user environment, so you can use it in other projects.
+If your app provides an import interface, download the standalone Skill ZIP from [Releases](https://github.com/bingomu/github-showcase/releases). In **WorkBuddy**, use Skills → Add skill → Upload skill. In **Orca**, install for the assistant running your session. The [host guide](skills/github-showcase/references/hosts.md) gives each platform's path and invocation.
+
+Once loaded, ask “Use github-showcase…” in your project. Codex also accepts `$github-showcase`, Claude Code `/github-showcase`, and Kimi Code `/skill:github-showcase`. User-level installations can be reused across projects on that machine.
 
 <details>
 <summary>Manual installation or a pinned version</summary>
 
-Download the standalone Skill ZIP from [Releases](https://github.com/bingomu/github-showcase/releases), verify its adjacent SHA256 file if needed, and copy the extracted `github-showcase` folder into your Codex skills directory. The ZIP contains the skill itself; GitHub's automatic source archives contain the entire repository.
+Download the standalone Skill ZIP, verify its adjacent SHA256 file if needed, and copy the extracted `github-showcase` folder into your host's documented skills directory. The ZIP contains the skill itself; GitHub's automatic source archives contain the entire repository.
 
 Alternatively, clone the repository and run its installer:
 
 ```bash
 git clone https://github.com/bingomu/github-showcase.git
 cd github-showcase
-python3 scripts/install_skill.py
+python3 scripts/install_skill.py --host claude-code
 ```
 
-The destination is `$CODEX_HOME/skills/github-showcase`, or `~/.codex/skills/github-showcase` when `CODEX_HOME` is unset. `--dest` selects a different final skill directory. Existing files are never merged or overwritten.
+Replace `claude-code` with `codex`, `deepseek-harness`, `antigravity`, `zcode`, or `kimi-code`. Use `--dry-run` to inspect the destination or `--dest` for an exact final skill directory. No host option preserves the earlier Codex default and `CODEX_HOME` behavior. Existing files are never merged or overwritten. WorkBuddy uses its upload interface; Orca uses the selected assistant's route.
 
 For repeatable installation, select a specific Release tag instead of the moving `main` branch.
 
@@ -59,13 +64,14 @@ For repeatable installation, select a specific Release tag instead of the moving
 
 ## Use it in your project
 
-Open the project you want to introduce in Codex, then ask:
+Open the project you want to introduce in your assistant, then ask:
 
 ```text
-Use $github-showcase to prepare a GitHub README for this project.
+Use github-showcase to prepare an English GitHub README for this project.
 Write for someone seeing it for the first time. Inspect the real features
 and existing screenshots, choose the useful modules, and save a separate
-README draft. Explain what was verified and what still needs evidence.
+README draft with English illustrations and captions.
+Explain what was verified and what still needs evidence.
 ```
 
 You should receive a readable draft, media placement or a missing-assets list, and verification notes. Review the purpose, starting steps and limitations before accepting the draft. To compare designs first, add: “Show two distinct opening options using the same facts and wait for my choice.”
@@ -73,7 +79,7 @@ You should receive a readable draft, media placement or a missing-assets list, a
 To publish, identify the target account, repository and visibility:
 
 ```text
-Use $github-showcase to publish this project as a public repository under
+Use github-showcase to publish this project as a public repository under
 my specified GitHub account. Preserve the existing license. Complete the
 repository page and appropriate release, then verify the live page and
 installation from a fresh download. Return the actual links and results.
@@ -82,7 +88,7 @@ installation from a fresh download. Return the actual links and results.
 To check maintenance without changing public state:
 
 ```text
-Use $github-showcase to check OWNER/REPO for open feedback, pull requests,
+Use github-showcase to check OWNER/REPO for open feedback, pull requests,
 failed checks and notifications. Summarize what needs attention and prepare
 proposed fixes. Do not send replies, merge, close items or change notifications.
 ```
@@ -98,7 +104,7 @@ See the [module catalog](skills/github-showcase/references/module-catalog.md), [
 
 ## Requirements and limits
 
-Use an assistant that can read local files and follow a Skill. This package targets Codex; other hosts have not been validated. Python 3.9+ is needed only for helper scripts. Publishing and maintenance additionally need an authenticated GitHub tool or CLI with appropriate access.
+Use an assistant that can read local files and follow a Skill. The core package is host-independent; documented installation routes and actual client validation are distinguished in the [host guide](skills/github-showcase/references/hosts.md) and [validation record](docs/validation.md). Python 3.9+ is needed only for helper scripts. Publishing and maintenance additionally need an authenticated GitHub tool or CLI with appropriate access.
 
 The skill does not include a model or require a paid model API. Your assistant and optional services have their own costs. The assistant reads the project you select; data handling depends on that host and its connected services, so this is not an all-offline guarantee. Exclude credentials and private user data from publishable content.
 

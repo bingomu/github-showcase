@@ -4,9 +4,9 @@
 
 ## 安装后找不到
 
-先在下一轮输入 `$github-showcase`，未列出时开启新的 Codex 会话。确认安装目录下直接有 `SKILL.md`，不是多套了一层仓库文件夹。使用自定义 `CODEX_HOME` 时安装到对应的 `skills` 目录；默认安装到 `~/.codex/skills/github-showcase`。
+先按[平台指南](compatibility.zh-CN.md)核对安装位置和调用入口，刷新技能列表或开启新会话。确认安装目录下直接有 `SKILL.md`，不是多套了一层仓库文件夹。Codex 使用自定义 `CODEX_HOME` 时安装到对应的 `skills` 目录；默认是 `~/.codex/skills/github-showcase`。其他助手使用各自支持的目录或导入界面。
 
-也可以在当前会话直接让助手读取已下载的 `skills/github-showcase/SKILL.md`，不依赖自动发现。尚未验证其他宿主的自动安装行为。
+也可以在当前会话直接让助手读取已下载的 `skills/github-showcase/SKILL.md`，不依赖自动发现；须保留同目录的资源。Orca、远程会话和容器需在实际运行助手的环境核对，不能假定本机安装会同步过去。官方目录核对与真实客户端任务验收是不同证据。
 
 ## 第一次生成
 
@@ -43,4 +43,4 @@ python3 skills/github-showcase/scripts/github_health.py --repo bingomu/github-sh
 
 ## 版本与示例
 
-`examples/product`、`workflow`、`minimal` 保留 v0.1 结构示例，`examples/modular` 保留 v0.3 发布前组合示例。它们中的“尚未发布”等描述是历史示例内容，当前发布状态以仓库首页、Release 和验收记录为准。
+`examples/product`、`workflow`、`minimal` 保留 v0.1 结构示例，`examples/modular` 的中文文件保留 v0.3 发布前组合示例。它们中的“尚未发布”等描述是历史示例内容，当前发布状态以仓库首页、Release 和验收记录为准。`examples/modular/english` 是 v0.5 新增的英文完整示例与配图来源。

@@ -90,7 +90,7 @@ class CompositionTests(unittest.TestCase):
         self.assertTrue(any('commercial content' in warning for warning in report['warnings']))
 
     def test_examples_replay_and_pass_static_link_checks(self):
-        for name in ['guided', 'compact']:
+        for name in ['guided', 'compact', 'english/guided', 'english/compact']:
             path = ROOT / 'examples/modular' / (name + '.md')
             manifest = json.loads(path.with_suffix('.plan.json').read_text(encoding='utf-8'))
             body, report = composer.compose(manifest)

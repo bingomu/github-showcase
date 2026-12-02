@@ -18,6 +18,9 @@ import github_health as health
 spec = importlib.util.spec_from_file_location('release_builder', ROOT / 'scripts/build_release.py')
 release = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release)
+installer_spec = importlib.util.spec_from_file_location('installer', ROOT / 'scripts/install_skill.py')
+installer = importlib.util.module_from_spec(installer_spec)
+installer_spec.loader.exec_module(installer)
 
 
 class HealthTests(unittest.TestCase):
@@ -80,6 +83,55 @@ class HealthTests(unittest.TestCase):
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_selected_hosts_install_identical_complete_packages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            expected = {
+                'codex': 'custom-codex/skills/github-showcase',
+                'claude-code': '.claude/skills/github-showcase',
+                'deepseek-harness': 'custom-dsh/skills/github-showcase',
+                'antigravity': '.gemini/config/skills/github-showcase',
+                'zcode': '.zcode/skills/github-showcase',
+                'kimi-code': '.config/agents/skills/github-showcase',
+                'agents': '.agents/skills/github-showcase',
+            }
+            env = {'CODEX_HOME': str(home / 'custom-codex'), 'DSH_HOME': str(home / 'custom-dsh')}
+            with patch.object(installer.Path, 'home', return_value=home), patch.dict(os.environ, env):
+                for host, relative in expected.items():
+                    with self.subTest(host=host):
+                        self.assertEqual(installer.main(['--host', host]), 0)
+                        destination = home / relative
+                        for source in SKILL.rglob('*'):
+                            if source.is_file() and '__pycache__' not in source.parts and source.suffix != '.pyc' and source.name != '.DS_Store':
+                                self.assertEqual((destination / source.relative_to(SKILL)).read_bytes(), source.read_bytes())
+                        self.assertEqual(installer.main(['--host', host]), 1)
+
+    def test_kimi_keeps_existing_generic_collection_visible(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            existing = home / '.agents/skills/other-skill'
+            existing.mkdir(parents=True)
+            (existing / 'SKILL.md').write_text('user skill')
+            with patch.object(installer.Path, 'home', return_value=home):
+                self.assertEqual(installer.main(['--host', 'kimi-code']), 0)
+            self.assertFalse((home / '.config/agents/skills').exists())
+            self.assertEqual((existing / 'SKILL.md').read_text(), 'user skill')
+            self.assertTrue((existing.parent / 'github-showcase/SKILL.md').exists())
+
+    def test_dry_run_and_explicit_destination_do_not_touch_host_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            destination = home / 'chosen/github-showcase'
+            with patch.object(installer.Path, 'home', return_value=home):
+                args = ['--host', 'claude-code', '--dest', str(destination)]
+                self.assertEqual(installer.main(args + ['--dry-run']), 0)
+                self.assertFalse(destination.parent.exists())
+                self.assertEqual(installer.main(args), 0)
+            self.assertFalse((home / '.claude').exists())
+            (destination / 'SKILL.md').write_text('local customization')
+            self.assertEqual(installer.main(args), 1)
+            self.assertEqual((destination / 'SKILL.md').read_text(), 'local customization')
+
     def test_archive_is_reproducible_complete_and_checksums_match(self):
         with tempfile.TemporaryDirectory() as directory:
             directory = Path(directory)

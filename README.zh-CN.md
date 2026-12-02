@@ -2,7 +2,9 @@
 
 把做好的工具，介绍成别人看得懂、知道怎样开始的 GitHub 项目。
 
-一个用于制作项目介绍、按授权完成 GitHub 发布，以及按需检查项目反馈的 Codex Skill。
+一个用于制作项目介绍、按授权完成 GitHub 发布，以及按需检查项目反馈的通用 Agent Skill。
+
+可用于 **Codex、Claude Code、DeepSeek Harness、Antigravity、WorkBuddy、ZCode、Kimi Code**，以及 **Orca** 等工作台中运行的助手。[查看对应的安装方式](docs/compatibility.zh-CN.md)。
 
 [English](README.md) · 简体中文
 
@@ -28,39 +30,42 @@
 
 ## 开始使用
 
-安装一次，后续在不同项目里使用。在 Codex 中直接说：
+安装一次，后续在不同项目里使用。直接对当前助手说：
 
 ```text
-请用 skill-installer 安装下面仓库里的 github-showcase Skill：
+请为当前使用的助手安装下面仓库里的 github-showcase Skill：
 https://github.com/bingomu/github-showcase/tree/main/skills/github-showcase
-已有安装时保留原内容。
+按这个助手支持的安装方式处理，已有安装时保留原内容。
+完成后确认当前会话能加载这个 Skill。
 ```
 
-下一轮可用 `$github-showcase` 调用；尚未列出时再打开一个新会话。安装在用户环境中，后续打开其他项目也能使用。
+使用图形导入的应用，可从[版本下载](https://github.com/bingomu/github-showcase/releases)获取独立 Skill ZIP。**WorkBuddy** 在「技能 → 添加技能 → 上传技能」导入；**Orca** 按当前会话运行的助手安装。[平台指南](docs/compatibility.zh-CN.md)列出了各自路径和入口。
+
+加载后直接说“用 github-showcase……”即可。Codex 也可用 `$github-showcase`，Claude Code 用 `/github-showcase`，Kimi Code 用 `/skill:github-showcase`。用户级安装可以在同一机器的不同项目中复用。
 
 <details>
 <summary>手动安装或固定版本</summary>
 
-从[版本下载](https://github.com/bingomu/github-showcase/releases)获取独立 Skill ZIP，需要时用相邻 SHA256 文件校验；把解压出的 `github-showcase` 文件夹放入 Codex 的 skills 目录。这个 ZIP 只包含 Skill，GitHub 自动提供的源码压缩包则包含整个仓库。
+从[版本下载](https://github.com/bingomu/github-showcase/releases)获取独立 Skill ZIP，需要时用相邻 SHA256 文件校验；把解压出的 `github-showcase` 文件夹放入对应助手的 skills 目录。这个 ZIP 只包含 Skill，GitHub 自动提供的源码压缩包则包含整个仓库。
 
 也可以克隆仓库，在本仓库终端运行安装器：
 
 ```bash
 git clone https://github.com/bingomu/github-showcase.git
 cd github-showcase
-python3 scripts/install_skill.py
+python3 scripts/install_skill.py --host claude-code
 ```
 
-默认位置是 `$CODEX_HOME/skills/github-showcase`；未设置 `CODEX_HOME` 时为 `~/.codex/skills/github-showcase`。`--dest` 指定最终 Skill 文件夹，已有目录不会被合并或覆盖。需要固定版本时使用具体 Release tag。
+把 `claude-code` 换成 `codex`、`deepseek-harness`、`antigravity`、`zcode` 或 `kimi-code`。`--dry-run` 只查看安装位置；`--dest` 指定最终 Skill 文件夹。为兼容旧用法，不传 `--host` 时仍使用 Codex 和 `CODEX_HOME`。已有目录不会被合并或覆盖。WorkBuddy 使用上传入口，Orca 使用会话助手的安装方式。需要固定版本时使用具体 Release tag。
 
 </details>
 
 ## 打开自己的项目，直接提出需求
 
-在 Codex 打开准备介绍的工具目录，然后说：
+在所用助手中打开准备介绍的工具目录，然后说：
 
 ```text
-用 $github-showcase 为这个项目制作中文 GitHub 介绍。
+用 github-showcase 为这个项目制作中文 GitHub 介绍，配图也使用中文。
 面向第一次接触它的人，核对真实功能和已有截图，选择必要模块。
 另存 README 草稿，保留现有内容，说明已验证和待补充的地方。
 ```
@@ -70,7 +75,7 @@ python3 scripts/install_skill.py
 **准备发布时**：指定账号、仓库名称和是否公开，再说：
 
 ```text
-用 $github-showcase 把这个项目发布到我指定的 GitHub 账号，创建公开仓库。
+用 github-showcase 把这个项目发布到我指定的 GitHub 账号，创建公开仓库。
 保留已有许可证，完成项目介绍和需要的版本发行。
 打开实际页面核对，并从 GitHub 全新下载验证安装，最后给我链接和结果。
 ```
@@ -78,7 +83,7 @@ python3 scripts/install_skill.py
 **后续检查时：**
 
 ```text
-用 $github-showcase 检查 OWNER/REPO 的问题反馈、修改请求、失败检查和通知。
+用 github-showcase 检查 OWNER/REPO 的问题反馈、修改请求、失败检查和通知。
 先整理需要处理的事项并准备修复，不发送回复、不合并、不关闭问题、不修改通知状态。
 ```
 
@@ -95,7 +100,7 @@ python3 scripts/install_skill.py
 
 ## 使用条件
 
-需要能读取本地文件并执行 Skill 的助手，当前面向 Codex；其他宿主尚未验证。辅助脚本需要 Python 3.9+。发布与维护还需要具备对应权限的 GitHub 连接或已登录 CLI。
+需要能读取本地文件并执行 Skill 的助手，核心包不依赖特定厂商。各平台的官方接入方式与实际运行验收分别记录在[平台指南](docs/compatibility.zh-CN.md)和[验收记录](docs/validation.md)，不把兼容格式等同于每个客户端都已实测。辅助脚本需要 Python 3.9+。发布与维护还需要具备对应权限的 GitHub 连接或已登录 CLI。
 
 Skill 不自带模型，也没有必需的付费模型 API；助手订阅和可选外部服务另计。助手会读取指定项目，数据处理取决于宿主和所接服务，不能据此承诺全部离线。准备公开的内容应排除凭据和真实用户数据。
 

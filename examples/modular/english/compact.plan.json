@@ -1,0 +1,84 @@
+{
+  "preset": "minimal",
+  "context": {
+    "runnable": true,
+    "multiple_downloads": false,
+    "requires_setup": true,
+    "has_costs": true,
+    "handles_data": true,
+    "known_problems": true,
+    "persistent_state": true,
+    "developer_reference": false,
+    "research_claims": false,
+    "accepts_contributions": true,
+    "published_versions": true,
+    "navigation_needed": true
+  },
+  "sections": [
+    {
+      "id": "identity",
+      "module": "identity",
+      "variant": "compact",
+      "facts": {
+        "NAME": "GitHub Showcase",
+        "ONE_SENTENCE": "Create a clear GitHub introduction from your real project and existing assets. Get a README draft and a practical media plan.\n\n34 modules. 12 suggested compositions. Tell the assistant the result you want; it selects, writes and checks the content."
+      },
+      "covers": [
+        "identity",
+        "value"
+      ]
+    },
+    {
+      "id": "requirements",
+      "module": "requirements",
+      "variant": "compact",
+      "facts": {
+        "CONDITIONS_AND_LIMITS": "Use a file-capable assistant; the Skill includes no model. No installation is needed for a first file-based trial. Python 3.9+ is only for helpers. Host and service fees may apply. Data handling depends on your assistant; exclude credentials and private user data."
+      },
+      "covers": [
+        "requirements",
+        "setup",
+        "costs",
+        "data-permissions"
+      ]
+    },
+    {
+      "id": "action",
+      "module": "action",
+      "variant": "steps",
+      "facts": {
+        "HEADING": "Start",
+        "RECOMMENDED_STEPS": "Open this repository in your assistant and send:\n\n```text\nRead skills/github-showcase/SKILL.md.\nCreate an English README draft for this project.\nCheck the real features and choose useful modules.\nUse English illustrations; list missing evidence.\nSave README.draft.md and keep the original README.\n```\n\nOpen `README.draft.md`. Check the purpose, first steps and missing evidence. Prefer a walkthrough? Read the [guided edition](guided.md). [Install for your assistant](../../../README.md#install)."
+      },
+      "covers": [
+        "action",
+        "first-success",
+        "navigation"
+      ]
+    },
+    {
+      "id": "evidence",
+      "module": "evidence",
+      "variant": "gallery",
+      "facts": {
+        "HEADING": "Examples and optional content",
+        "SELECTED_WORK_AND_CONTEXT": "[Guided edition](guided.md) | [Fictional sponsor demo, in Chinese](../../sponsorship/README.md) | [Module catalog, in Chinese](../../../skills/github-showcase/references/module-catalog.md)\n\nAdd commercial modules only for real relationships. Product images and claims need evidence."
+      }
+    },
+    {
+      "id": "help-license",
+      "module": "help-license",
+      "variant": "compact",
+      "facts": {
+        "HELP_MAINTAINER_AND_LICENSE": "**Use and maintenance:** If the Skill is missing, check its path. Existing outputs are protected; choose a new filename. Back up your installation and compare local changes before updating. See [host instructions](../../../skills/github-showcase/references/hosts.md). Uninstalling the Skill does not remove project outputs.\n\n**Release and help:** Publishing and on-demand maintenance were added in v0.4.0; see the [changelog](../../../CHANGELOG.md). See [current releases](https://github.com/bingomu/github-showcase/releases) and [report a problem](https://github.com/bingomu/github-showcase/issues). Report vulnerabilities through the [security policy](../../../SECURITY.md). This is a maintained example, not independent user validation. See the [verification record](../../../docs/validation.md).\n\n[MIT License](../../../LICENSE). Copyright 2026. Made by Genzo. [X](https://x.com/robinham) | [GitHub](https://github.com/bingomu)"
+      },
+      "covers": [
+        "help-license",
+        "community",
+        "troubleshooting",
+        "lifecycle",
+        "changelog"
+      ]
+    }
+  ]
+}
